@@ -7,7 +7,7 @@ import numpy as np
 import cv2
 import pandas as pd
 
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.image import load_img, img_to_array
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
@@ -214,8 +214,16 @@ uploaded_file = st.file_uploader(
 if uploaded_file is not None:
 
     st.subheader("Uploaded Image")
-
-    pil_image = Image.open(uploaded_file).convert("RGB")
+    try:
+        pil_image = Image.open(uploaded_file).convert("RGB")
+        
+    except (UnidentifiedImageError, OSError):
+        st.error(
+            "The uploaded file could not be read as an image. "
+            "Please upload a valid JPG, JPEG or PNG potato leaf image."
+        )
+        st.stop()
+        
     st.image(pil_image, caption="Original Potato Leaf",
              width=400)
 
