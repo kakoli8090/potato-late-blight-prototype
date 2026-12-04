@@ -1,6 +1,7 @@
 
 import os
 import tempfile
+import time
 
 import streamlit as st
 import numpy as np
@@ -237,10 +238,10 @@ if uploaded_file is not None:
             image_path = temp_file.name
 
         try:
+            t0 = time.perf_counter()
             with st.spinner("Analysing image..."):
-
                 disease_result = predict_disease(image_path)
-
+                
                 st.subheader("Disease Classification")
 
                 disease_name = (
@@ -351,6 +352,10 @@ if uploaded_file is not None:
                         "Percentage-based late blight severity "
                         "estimation is only performed for late blight images."
                     )
+                
+                elapsed = time.perf_counter() - t0
+                
+                st.caption(f"Analysis time: {elapsed:.2f} s")
 
         except Exception as e:
             st.error(f"An error occurred: {e}")
